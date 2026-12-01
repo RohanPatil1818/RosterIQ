@@ -49,10 +49,10 @@ docker compose up -d db
 .\.venv\Scripts\python.exe -m alembic upgrade head
 .\.venv\Scripts\python.exe -m scripts.seed_data
 .\.venv\Scripts\python.exe -m scripts.prepare_demo
-.\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8001
 ```
 
-Open [RosterIQ locally](http://127.0.0.1:8000). The optional `prepare_demo` command creates **Demo · feasible December** and **Demo · coverage gap**. Generation from the UI also works without pre-created rosters. Demo helpers preserve existing records; they do not reset your database.
+Open [RosterIQ locally](http://127.0.0.1:8001). The optional `prepare_demo` command creates **Demo · feasible December** and **Demo · coverage gap**. Generation from the UI also works without pre-created rosters. Demo helpers preserve existing records; they do not reset your database.
 
 `prepare_local` creates an ignored `.env` with random local database/session secrets and a connection to the loopback-only database on port 55432. It will not overwrite an existing `.env`. Production credentials must be supplied securely by the deployment provider.
 
