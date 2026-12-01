@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }} · RosterIQ</title>
+  <link rel="stylesheet" href="/static/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="/static/css/app.css">
+  <script src="/static/vendor/chart.umd.js" defer></script>
+  <script src="/static/js/app.js" defer></script>
+</head>
+<body data-page="{{ page }}">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <aside class="sidebar">
+    <a class="brandmark" href="/"><span class="logo">R</span><span>Roster<span class="brand-iq">IQ</span><small>WORKFORCE OPERATIONS</small></span></a>
+    <div class="nav-caption">WORKSPACE</div>
+    <nav aria-label="Main navigation">
+    {% for key, label in pages.items() %}
+      <a href="/{{ key }}" class="nav-item {% if key == page %}selected{% endif %}" {% if key == page %}aria-current="page"{% endif %}><span class="nav-mark">{{ {'dashboard':'◫','employees':'♙','brands':'▧','pods':'◇','allocations':'⇄','calendars':'▦','leaves':'◷','roster':'▤','conflicts':'!','copilot':'✧','settings':'⚙'}[key] }}</span>{{ {'dashboard':'Dashboard','employees':'Employees','brands':'Brands & processes','pods':'Operational pods','allocations':'Resource allocations','calendars':'Calendars & rules','leaves':'Leave & availability','roster':'Monthly roster','conflicts':'Conflict center','copilot':'AI Copilot','settings':'Settings'}[key] }}</a>
+    {% endfor %}
+    </nav>
+    <div class="sidebar-foot"><span class="demo-label">FICTIONAL DEMO DATA</span><p>Built for better coverage.<br>Every assignment, accounted for.</p><span class="version">RosterIQ · 1.0</span></div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar"><span>Operations workspace <span class="separator">/</span> {{ title }}</span><div class="top-actions"><span class="env-tag">{{ environment }}</span><button class="btn btn-sm btn-outline-secondary" id="login-button">{{ 'Manager access' if manager else 'Manager login' }}</button><span class="avatar">OP</span></div></header>
+    <main id="main">
+      <div class="page-heading"><div><p class="eyebrow">PLAN WITH CONFIDENCE</p><h1>{{ title }}</h1><p class="subtitle" id="subtitle">The right people. The right processes. Clear coverage.</p></div><div id="heading-actions"></div></div>
+      <div id="notice" role="status" aria-live="polite" class="notice hidden"></div>
+      <div id="impact" class="impact hidden"></div>
+      {% block content %}{% endblock %}
+    </main>
+    <footer>RosterIQ · AI-assisted workforce scheduling <span>Deterministic scheduling. Independent validation.</span></footer>
+  </div>
+  <dialog id="editor-dialog"><form id="editor-form"><div class="dialog-heading"><div><p class="eyebrow" id="dialog-kicker">MANAGE WORKSPACE</p><h2 id="dialog-title">Edit record</h2></div><button type="button" class="icon-button close-dialog" aria-label="Close dialog">×</button></div><div id="dialog-description" class="muted"></div><div id="editor-fields" class="form-grid"></div><div id="dialog-error" class="form-error" role="alert"></div><div class="dialog-actions"><button type="button" class="btn btn-outline-secondary close-dialog">Cancel</button><button type="submit" class="btn btn-primary" id="save-record">Save changes</button></div></form></dialog>
+  <dialog id="detail-dialog"><div class="dialog-heading"><h2 id="detail-title">Assignment details</h2><button type="button" class="icon-button close-dialog" aria-label="Close dialog">×</button></div><div id="detail-body"></div></dialog>
+  <div id="busy" class="busy hidden" role="status"><span class="spinner-border spinner-border-sm"></span><span>Checking constraints and coverage…</span></div>
+</body>
+</html>

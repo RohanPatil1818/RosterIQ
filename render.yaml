@@ -1,0 +1,38 @@
+services:
+  - type: web
+    name: rosteriq
+    runtime: docker
+    plan: 0.5c-512mb
+    autoDeployTrigger: off
+    healthCheckPath: /health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: rosteriq-db
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: COOKIE_SECURE
+        value: true
+      - key: ALLOWED_HOSTS
+        value: '*.onrender.com,localhost,127.0.0.1'
+      - key: AUTO_SEED
+        value: true
+      - key: SOLVER_TIMEOUT_SECONDS
+        value: 30
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_MODEL
+        value: llama-3.3-70b-versatile
+databases:
+  - name: rosteriq-db
+    plan: 0.1c-256mb
+    postgresMajorVersion: '17'
+    diskSizeGB: 1
+    ipAllowList: []
+    databaseName: rosteriq
+    user: rosteriq
