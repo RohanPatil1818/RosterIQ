@@ -4,8 +4,7 @@
 
 RosterIQ helps an operations manager plan a monthly workforce across D2C brands, operational processes and pods. It allocates finite employee capacity, respects leave and weekly rest, and exposes process-level coverage gaps before publication.
 
-**Local implementation:** functional FastAPI/PostgreSQL application, tested with fictional sample data. **Public URL:** not deployed yet; Render access and publishing approval are required. **Demo video:** not recorded yet; a timed [demo script](docs/DEMO_SCRIPT.md) is provided.
-
+**Local implementation:** functional FastAPI/PostgreSQL application, tested with fictional sample data. 
 Source destination: [RohanPatil1818/RosterIQ](https://github.com/RohanPatil1818/RosterIQ). The existing Apache 2.0 license and repository history are preserved. This README expands the initial one-line project README; source publication is pending approval.
 
 ## What it does
