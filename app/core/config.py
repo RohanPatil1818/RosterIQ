@@ -11,7 +11,7 @@ class Settings(BaseSettings):
     secret_key: str = 'local-only-change-this-before-deployment'
     admin_password: str = ''
     groq_api_key: str = ''
-    groq_model: str = 'llama-3.3-70b-versatile'
+    groq_model: str = 'openai/gpt-oss-20b'
     solver_timeout_seconds: float = Field(default=30, ge=0, le=120)
     auto_seed: bool = True
     cookie_secure: bool = False

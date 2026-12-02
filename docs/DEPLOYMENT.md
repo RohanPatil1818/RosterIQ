@@ -17,9 +17,11 @@ Alternatively use `docker compose up --build` for both services. `docker compose
 
 ## Render preparation
 
-`render.yaml` describes a Docker web service (0.5 CPU / 512 MB) and managed PostgreSQL 17 database (0.1 CPU / 256 MB, 1 GB storage). The current plan IDs are `0.5c-512mb` and `0.1c-256mb`, formerly Starter and Basic-256MB. Automatic code deployment is disabled, and database access is restricted to Render's private network. Review the actual Render plan before approving creation. Nothing in local setup authorizes public publication or paid infrastructure.
+`render.yaml` describes a free Docker web service (0.1 CPU / 512 MB) and free managed PostgreSQL 17 database (0.1 CPU / 256 MB, fixed 1 GB storage), selected by the user for the assessment demo. Automatic code deployment is disabled, and database access is restricted to Render's private network. Render generates a strong manager password and session secret. Review the actual Render plan before approving creation.
 
-Pricing checked 1 December 2026: web compute is $7/month, database compute $6/month, and database storage is listed at $0.30/GB/month. Budget approximately $13.30/month for these resources before taxes, bandwidth/other usage and any workspace charges; the provider's reviewed plan is authoritative. [Render pricing](https://render.com/pricing) and [compute plan names](https://render.com/docs/compute-plans).
+The free web service sleeps after 15 minutes of inactivity; a cold start can take about one minute. Its database expires after 30 days, and only one free PostgreSQL database can be active in a workspace. Free services share workspace usage limits; this workspace also hosts other apps. The smaller CPU allocation may need more time to find a feasible monthly roster; UNKNOWN is reported honestly. [Render free-plan limits](https://render.com/docs/free).
+
+For a later paid deployment, the previously reviewed compute choices were `0.5c-512mb` and `0.1c-256mb` with 1 GB database storage: approximately $13.30/month before taxes, other usage or workspace charges at prices checked 1 December 2026. This alternative is not authorized. [Render pricing](https://render.com/pricing).
 
 The startup module runs `alembic upgrade head`, then Uvicorn on `0.0.0.0:$PORT` with one worker. App startup atomically seeds fictional master data only when the seed marker is absent. A health check at `/health` verifies SQL connectivity.
 
@@ -27,7 +29,7 @@ The startup module runs `alembic upgrade head`, then Uvicorn on `0.0.0.0:$PORT` 
 
 1. Provide or connect the intended GitHub repository and authorize pushing this source. Review that `.env`, databases, caches, `.venv`, logs and generated credentials are excluded. No token needs to be placed in source or chat.
 2. In Render, create a Blueprint linked to that repository, or authorize this exact deployment through your signed-in session. Approve the selected service/database costs and public application access before provisioning.
-3. Configure `ADMIN_PASSWORD` privately (minimum 12 characters). The blueprint generates `SECRET_KEY` and injects the managed database URL. Do not reuse local database credentials.
+3. After deployment, retrieve the generated `ADMIN_PASSWORD` privately from the service's Environment page, or replace it there with a password of at least 12 characters. The blueprint also generates `SECRET_KEY` and injects the managed database URL. Do not reuse local database credentials.
 4. Keep `APP_ENV=production` and `COOKIE_SECURE=true`. Set `ALLOWED_HOSTS` to your actual generated hostname and any custom domain. The blueprint permits Render subdomains as a bootstrap setting; tighten it once the hostname is known.
 5. `AUTO_SEED=true` is appropriate only for this fictional assessment demo. Keep one process and the 30-second solver limit. The current controls are intentionally not distributed across multiple replicas.
 6. Leave `GROQ_API_KEY` empty for deterministic mode. If desired, configure a key privately and select a model available to your account. The default remains configurable because provider entitlements and models can change.
@@ -55,7 +57,7 @@ Back up the managed database before changing or downgrading migrations. Applicat
 
 ## Current external blockers
 
-No public Render deployment has been approved or verified. Render is connected and the user confirmed Rohan's workspace for planning. The user supplied `https://github.com/RohanPatil1818/RosterIQ`; source publication remains subject to approval. No live Groq key, recorded demo URL or LinkedIn URL has been supplied. Local implementation and automated/browser checks do not remove these submission gates.
+Source is published at `https://github.com/RohanPatil1818/RosterIQ`. No public Render deployment has been approved or verified. The first paid Blueprint plan failed with `need_payment_info`; the user selected free-plan preparation. The free database slot was occupied; the user reports freeing it, and Render planning must confirm availability. A Groq key is configured only in ignored local settings; a synthetic provider request passed, but sending saved roster facts externally still requires authorization. A recorded demo URL and LinkedIn URL remain user-supplied submission items.
 
 ## Official references checked
 

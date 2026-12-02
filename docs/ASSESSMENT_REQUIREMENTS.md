@@ -31,7 +31,7 @@ Status meanings: **PASS** = implementation with recorded evidence; **PARTIAL** =
 | All eight “Tell Us How You Think” answers | PASS | README answers reflect implemented behavior and limitations. |
 | Short approach note | PASS | `docs/APPROACH_NOTE.md`. |
 | Working public URL | BLOCKED | Render connected and target workspace confirmed for planning; public deployment not yet approved or verified. |
-| GitHub repository link | BLOCKED | User supplied RohanPatil1818/RosterIQ; local source prepared, push approval pending. |
+| GitHub repository link | PASS | Source published to RohanPatil1818/RosterIQ; remote main verified. |
 | 3–5 minute recorded demo video | PARTIAL | Detailed timed script and repeatable scenarios supplied; recording/upload remains with user. |
 | LinkedIn profile link | BLOCKED | User-specific profile URL not provided. |
 | Submission email | PARTIAL | Draft with placeholders supplied; incomplete CC address flagged; nothing sent. |
@@ -45,7 +45,7 @@ Status meanings: **PASS** = implementation with recorded evidence; **PARTIAL** =
 | CSV and Excel | PASS | Download APIs, CSV formula protection, XLSX reopening and sheet assertions. |
 | Preference/fairness optimization | PASS | Explicit objective stages and preference tests; optimal fairness is not guaranteed under timeout. |
 | Draft/published lifecycle and audit trail | PASS | Publication/repair/manual/master-change history and revision checks. |
-| Groq-assisted explanations | PARTIAL | Fact selection, bounded read-only context, missing-key and failure fallbacks tested. No live Groq API key supplied; live provider call unverified. |
+| Groq-assisted explanations | PARTIAL | Fact selection, bounded read-only context, missing-key/failure fallbacks implemented. Live Groq JSON selection passed with a synthetic prompt and `openai/gpt-oss-20b`; external disclosure of saved roster facts awaits authorization. |
 | Natural-language questions | PARTIAL | Questions route factual context; AI selects verified facts. No unconstrained narrative generation or natural-language writes. |
 | Dynamic master data | PASS | Working create/update/deactivate UI and APIs. |
 | Alternate-plan comparison | PARTIAL | Multiple saved rosters supported; no side-by-side comparison UI. |
@@ -57,7 +57,7 @@ Status meanings: **PASS** = implementation with recorded evidence; **PARTIAL** =
 ## Final submission gates
 
 1. Confirm `talent@datastraw` CC address; do not guess the domain.
-2. Create or authorize the GitHub destination and review files before push.
+2. Source is published; keep secrets out of future commits and run `python -m scripts.check_publication --staged` before pushing changes.
 3. Approve Render publication and the selected hosting/database plan.
 4. Configure secrets through provider environment settings; never paste credentials into this document.
 5. Verify the resulting public URL, database, sample data, generation/edit/leave/backup/publish workflows.

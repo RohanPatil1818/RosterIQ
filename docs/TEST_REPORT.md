@@ -12,6 +12,7 @@ Command: `python -m pytest -q -o faulthandler_timeout=60`.
 - Eight API tests cover leave/impact/backup/publish/export, five views, manual edits, stale revisions, staffing-rule changes, CRUD, targeted repair, missing-key/provider-failure fallback, authentication, CSRF, origin checks, typed schemas and major page routes.
 - Starlette warns that its current TestClient deprecates the `httpx` adapter in favor of `httpx2`; compatibility worked in the tested environment. The warning is not filtered.
 - The Windows sandbox initially blocked asyncio's internal loopback socket. Authorized reruns outside it passed. The hung owned test processes were stopped; no application test was waived.
+- Follow-up Copilot checks on 2 December: **4 passed**. Synthetic fixtures verify successful fact selection/deduplication, exclusion of invented prose, rejection of unknown fact IDs/malformed JSON, and missing-key/provider-failure fallback. These checks make no live API calls.
 
 ## Requested scenario mapping
 
@@ -79,8 +80,8 @@ All five scope APIs and navigation pages are automated checks. The browser did n
 
 ## Verification limits
 
-- Render public deployment is not yet performed. Render is connected and the user confirmed Rohan's workspace for planning; source push and reviewed deployment still require approval.
-- Live Groq calls are unverified because no real key was supplied. Missing-key/failure behavior passed.
+- Source publication verified on remote main. Render public deployment is not yet performed; reviewed deployment still requires approval.
+- On 2 December 2026, authenticated Groq model listing and a synthetic JSON fact-selection call passed with `openai/gpt-oss-20b`. The former model returned 404 and was absent from the account's model list. Automatic approval review blocked sending saved roster facts externally; that end-to-end provider check remains unperformed. Missing-key/failure behavior passed.
 - No recorded demo, real LinkedIn URL or sent submission email is claimed.
 - No hosting load benchmark, overnight shifts, adjacent-month rest import, rolling consecutive-day policy or enterprise authentication is claimed.
 - Conservative partial-week rest and global revalidation of historical drafts remain documented trade-offs.

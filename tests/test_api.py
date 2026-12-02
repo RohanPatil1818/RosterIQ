@@ -1,5 +1,7 @@
 from datetime import date
 from io import BytesIO
+import json
+from types import SimpleNamespace
 import pytest
 from fastapi.testclient import TestClient
 from openpyxl import load_workbook
@@ -130,6 +132,30 @@ def test_core_and_copilot_without_key_and_failure(client,db,monkeypatch):
     monkeypatch.setattr(copilot,'Groq',unavailable)
     response=client.post('/api/copilot',json=payload)
     assert response.status_code==200 and 'unavailable' in response.json()['data']['notice']
+
+
+@pytest.mark.parametrize('content,mode', [
+    ('{"fact_ids":[1,0,1],"answer":"Invented employee and 999999 slots"}', 'groq'),
+    ('{"fact_ids":[999999]}', 'deterministic'),
+    ('not valid JSON', 'deterministic'),
+])
+def test_copilot_renders_only_validated_facts(client, monkeypatch, content, mode):
+    roster = make_roster(client)
+    captured = {}
+    def create(**kwargs):
+        captured.update(json.loads(kwargs['messages'][1]['content']))
+        return SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(content=content))])
+    monkeypatch.setattr(settings, 'groq_api_key', 'test-not-a-real-key')
+    monkeypatch.setattr(copilot, 'Groq', lambda **kwargs: SimpleNamespace(chat=SimpleNamespace(completions=SimpleNamespace(create=create))))
+    response = client.post('/api/copilot', json={'roster_id':roster['id'], 'question':'Can this roster be published?'})
+    assert response.status_code == 200
+    result = response.json()['data']
+    assert result['mode'] == mode and result['read_only']
+    assert 'Invented employee' not in result['answer']
+    if mode == 'groq':
+        assert result['answer'] == '\n\n'.join(captured['facts'][str(i)] for i in [1,0])
+    else:
+        assert 'unavailable' in result['notice'] and result['answer']
 
 
 def test_security_csrf_auth_origin_and_validation(client,monkeypatch):

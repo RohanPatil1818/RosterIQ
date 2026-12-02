@@ -23,7 +23,7 @@ services:
       SECRET_KEY: ${SECRET_KEY:?Set SECRET_KEY in .env}
       ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
       GROQ_API_KEY: ${GROQ_API_KEY:-}
-      GROQ_MODEL: ${GROQ_MODEL:-llama-3.3-70b-versatile}
+      GROQ_MODEL: ${GROQ_MODEL:-openai/gpt-oss-20b}
       ALLOWED_HOSTS: localhost,127.0.0.1
       APP_ENV: development
     depends_on:

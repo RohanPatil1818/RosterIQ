@@ -13,7 +13,7 @@
 - Docker build and HTTP smoke test passed under 512 MiB; post-run memory sample 175.7 MiB.
 - Named feasible and conflicted scenarios saved without resetting data.
 - README with all eight assessment answers, architecture/schema/scheduling docs, approach note, deployment guide, audit, demo script and email draft prepared.
-- Local Git initialized on main; secrets/runtime files excluded.
+- Source published to GitHub; remote main verified. Secrets/runtime files excluded. Publication checks now inspect staged files and packages for likely API credentials.
 
 ## Current local services
 - Docker web application: **http://127.0.0.1:8000**.
@@ -24,12 +24,13 @@
 ## Publication work
 - Render connection verified; user confirmed **Rohan's workspace** for planning.
 - User supplied **https://github.com/RohanPatil1818/RosterIQ** and approved pushing the prepared source to main. The existing initial commit and Apache license are preserved.
-- After verifying the source push, prepare a Render Blueprint plan with auto-sync disabled and new resources, then request approval of that plan. Public deployment and paid resources are not yet approved.
+- Paid Render plan failed with `need_payment_info`. User selected the free web/PostgreSQL plan; Blueprint auto-sync and service auto-deploy are disabled. Public deployment is not yet approved.
+- Existing free PostgreSQL slot was occupied; user reports deleting the previous database and authorizes using the available slot. Verify the new plan before applying.
 - Provider secrets must be configured securely; no real credentials belong in docs/source.
 
 ## Remaining external deliverables
-- GitHub source publication and Render deployment approval/verification.
-- Optional real Groq key and live call verification.
+- Render deployment approval/verification.
+- Groq authenticated model listing and synthetic JSON request passed with `openai/gpt-oss-20b`. Saved-roster disclosure was blocked by automatic approval review and still needs explicit authorization. Key rotation was recommended after a key was shared in chat.
 - Recorded 3–5 minute demo and accessible LinkedIn URL.
 - Verification of incomplete CC address `talent@datastraw`.
 - No submission email sent.

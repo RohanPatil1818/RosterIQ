@@ -4,8 +4,9 @@
 
 RosterIQ helps an operations manager plan a monthly workforce across D2C brands, operational processes and pods. It allocates finite employee capacity, respects leave and weekly rest, and exposes process-level coverage gaps before publication.
 
-**Local implementation:** functional FastAPI/PostgreSQL application, tested with fictional sample data. 
-Source destination: [RohanPatil1818/RosterIQ](https://github.com/RohanPatil1818/RosterIQ). The existing Apache 2.0 license and repository history are preserved. This README expands the initial one-line project README; source publication is pending approval.
+**Local implementation:** functional FastAPI/PostgreSQL application, tested with fictional sample data.
+
+Source repository: [RohanPatil1818/RosterIQ](https://github.com/RohanPatil1818/RosterIQ). Source publication was verified on 1 December 2026. The existing Apache 2.0 license and repository history are preserved.
 
 ## What it does
 
@@ -78,7 +79,7 @@ For local tests or a quick demo without Docker, set `DATABASE_URL=sqlite:///./ro
 | `AUTO_SEED` | Seed fictional master data on first startup; repeat runs preserve edits. |
 | `SOLVER_TIMEOUT_SECONDS` | Total bounded search budget; default 30, maximum 120. |
 | `GROQ_API_KEY` | Optional; configure privately in `.env` or hosting settings. |
-| `GROQ_MODEL` | Configurable model ID; currently defaults to `llama-3.3-70b-versatile`. Account availability may differ. |
+| `GROQ_MODEL` | Configurable model ID; defaults to `openai/gpt-oss-20b`, verified available for this demo account. Account availability may differ. |
 
 Use `.env.example` as a reference. Never commit `.env`. Public visitors can browse the fictional demo. Manager authentication is required for writes, roster generation and AI calls in production. Browser writes use signed sessions, CSRF tokens, same-origin validation and request limits. Deploy one web process: its solver semaphore and in-memory rate limiter are intentionally single-process safeguards. Read-only access is for fictional demonstration data, not confidential employee records.
 

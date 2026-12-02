@@ -2,8 +2,8 @@ services:
   - type: web
     name: rosteriq
     runtime: docker
-    plan: 0.5c-512mb
-    autoDeployTrigger: off
+    plan: free
+    autoDeployTrigger: 'off'
     healthCheckPath: /health
     envVars:
       - key: APP_ENV
@@ -15,7 +15,7 @@ services:
       - key: SECRET_KEY
         generateValue: true
       - key: ADMIN_PASSWORD
-        sync: false
+        generateValue: true
       - key: COOKIE_SECURE
         value: true
       - key: ALLOWED_HOSTS
@@ -27,12 +27,11 @@ services:
       - key: GROQ_API_KEY
         sync: false
       - key: GROQ_MODEL
-        value: llama-3.3-70b-versatile
+        value: openai/gpt-oss-20b
 databases:
   - name: rosteriq-db
-    plan: 0.1c-256mb
+    plan: free
     postgresMajorVersion: '17'
-    diskSizeGB: 1
     ipAllowList: []
     databaseName: rosteriq
     user: rosteriq
