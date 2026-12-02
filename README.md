@@ -113,4 +113,36 @@ Core actions: `/api/rosters/generate`, `/api/rosters/{id}`, `/edit`, `/validate`
 
 Tests cover operating calendars, process overrides, leave/comp-off, rest, preferences, infeasibility, timeouts, manual invalid schedules, shared staffing, multi-brand overlap/capacity, repair, changes, backups, publication, exports, seeding and security. [The test report](docs/TEST_REPORT.md) records actual results, browser checks and remaining verification limits. Some restricted Windows sandboxes block asyncio's internal loopback socket: run tests in a normal authorized terminal rather than interpreting that infrastructure hang as a scheduling failure.
 
+## Tell Us How You Think
 
+### 1. How did you model employees, brands, processes, pods, and their relationships?
+
+I used a normalized PostgreSQL schema. Employees belong to pods, and pod leads are ordinary employees with the same capacity limits. A brand-process record connects a brand to a process and stores its staffing demand, workload and optional calendar override. Resource allocations connect employees to these records as primary or backup resources. Daily roster status is stored separately from process assignments, allowing one employee to handle several compatible responsibilities. The fictional dataset contains 33 employees, 25 brands, three pods and four processes.
+
+### 2. How does your system generate a roster and determine whether it satisfies the required constraints?
+
+I used OR-Tools CP-SAT to select eligible employee-date-process assignments. Hard constraints enforce availability, approved leave and comp-offs, weekly rest, capacity, overlapping time blocks, coverage and manual locks. Workload is measured in integer minutes. The optimizer then prioritizes minimal changes, primary assignments, preferences and fairness. A separate deterministic validator checks the actual saved roster after generation and edits. Publication requires zero mandatory violations; preference warnings remain visible. This separates finding a schedule from independently checking its correctness.
+
+### 3. How did you handle the difference between single-resource brands and brands with multiple employees?
+
+Both use the same process-level eligibility and staffing model. The sample data has 20 single-primary brands and five multi-primary brands: two with two primaries and three with three. Backup eligibility is tracked separately so it does not change this distribution. A single employee can cover several processes within their capacity; multiple employees can specialize or share a process. Coverage depends on the required headcount, so one absence does not create a gap when enough eligible staff remain.
+
+### 4. What happens when an employee manages all processes for a brand but is unavailable on a required working day?
+
+For example, GlowCare has one primary employee across three processes. Approved absence makes that employee unavailable, and their assignments no longer count toward coverage. The validator identifies each affected operating process and any other brands they serve. The manager can review eligible backups, simulate a replacement or request targeted repair. Each proposal is checked against the replacement's availability, workload and rest requirements. If no safe replacement exists, the shortage stays visible and publication is blocked.
+
+### 5. How does your system handle conflicting requirements or insufficient staffing?
+
+The first solve requires full coverage and all employee constraints. Only proven infeasibility enables a diagnostic model that minimizes measured staffing shortages while preserving availability, eligibility, capacity, rest and locks. Its result remains a conflicted draft when mandatory gaps exist. If those hard constraints themselves conflict, the previous roster is preserved. A timeout with `UNKNOWN` is reported separately from infeasibility. Managers receive affected dates, processes and shortages so they can decide whether to change staffing or rules.
+
+### 6. Which parts of the process did you automate, and which did you leave under human control? Why?
+
+I automated demand calculation, roster generation, independent validation, change-impact analysis, backup recommendations, simulation and exports. Managers configure rules, approve leave, edit or lock entries, apply proposed replacements, request repairs and publish valid rosters. These decisions affect employee commitments and client service, so they require human approval. Groq only selects relevant facts from verified roster data; it cannot modify schedules. Core scheduling and deterministic explanations also work without the AI service.
+
+### 7. If the company doubled its team and brand count, what would you change about your solution?
+
+I would first benchmark solver runtime, database queries and backup simulation with the larger dataset. The current model already creates variables only for relevant assignments. I would then replace global revalidation with dependency-based impact checks and batch repeated candidate calculations. If request latency became a problem, I would move generation into background jobs and add shared coordination for multiple workers. I would retain cross-pod constraints and independent validation; doubled-scale performance has not yet been verified.
+
+### 8. If you had one additional week to work on this, what would you improve first?
+
+I would prioritize adjacent-month rest handling and configurable consecutive-workday limits. The current conservative policy requires rest within each partial month-week, which can reject schedules that would be valid when neighboring months are considered. I would add historical rule snapshots so older rosters can be explained under their original rules, then automate authenticated deployment checks for generation, leave changes and backup resolution. These improvements would strengthen scheduling correctness and operational confidence before adding more AI features.
